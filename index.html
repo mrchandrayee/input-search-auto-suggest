@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>Input Search Auto-Suggest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="demo-frame">
+      <h1>Input Search Auto-Suggest</h1>
+
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search frameworks..."
+            autocomplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-controls="suggestList"
+          >
+          <button class="clear-btn" id="clearBtn" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+
+        <ul class="suggest-list is-visible" id="suggestList" role="listbox">
+          <li role="option" data-value="React">React</li>
+          <li role="option" data-value="Vue.js">Vue.js</li>
+          <li role="option" data-value="Angular">Angular</li>
+          <li role="option" data-value="Svelte">Svelte</li>
+          <li role="option" data-value="Next.js">Next.js</li>
+        </ul>
+        <p class="selection-status" id="selectionStatus" aria-live="polite"></p>
+      </div>
+    </section>
+    <p class="footer-note">Type to filter suggestions · Use ↑ ↓ and Enter to select</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
